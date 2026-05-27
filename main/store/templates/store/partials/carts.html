@@ -1,0 +1,31 @@
+{% extends "store/base.html" %}
+
+{% block title %}Корзины{% endblock %}
+
+{% block store_content %}
+<h1 class="mb-4">Список корзин</h1>
+
+<div class="carts">
+    {% for cart in carts %}
+        <div class="cart-card">
+            <h2>Корзина #{{ cart.id }}</h2>
+            <p><strong>Покупатель:</strong> {{ cart.customer.full_name }}</p>
+            <p><strong>Email:</strong> {{ cart.customer.email }}</p>
+            <p><strong>Дата создания:</strong> {{ cart.created_at }}</p>
+            <p><strong>Статус:</strong> {{ cart.get_status_display }}</p>
+            <p><strong>Количество товаров:</strong> {{ cart.products_count }}</p>
+
+            <p><strong>Товары:</strong></p>
+            <ul>
+                {% for product in cart.products.all %}
+                    <li>{{ product.name }} — {{ product.price }}</li>
+                {% empty %}
+                    <li>Товаров нет</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% empty %}
+        <p>Корзин пока нет.</p>
+    {% endfor %}
+</div>
+{% endblock %}

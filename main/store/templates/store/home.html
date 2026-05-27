@@ -1,0 +1,20 @@
+{% extends "store/base.html" %}
+
+{% block title %}Главная — Уютный магазин книг{% endblock %}
+
+{% block store_content %}
+<div class="container d-flex align-items-center justify-content-center min-vh-75" style="min-height: 70vh;">
+  <div class="welcome-card p-4 p-md-5 text-center mx-auto" style="max-width: 700px;">
+    <h1 class="fw-semibold">Увлекательные страницы</h1>
+    <div class="accent-line"></div>
+    <p class="lead mt-3 mb-4">
+      Здесь книги пахнут теплом, а истории — уютом
+    </p>
+    <div class="d-flex flex-wrap gap-3 justify-content-center">
+      <a href="{% url 'store:carts_list' %}" class="btn btn-outline-secondary rounded-pill px-4" style="border-color:#8dafaa; color:#8dafaa;">
+         Корзины
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
